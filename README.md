@@ -81,7 +81,50 @@ sudo apt install git ripgrep fd-find build-essential curl tar
 ### Alpine Linux
 
 ```sh
-sudo apk add git ripgrep fd build-base curl tar
+# 1. Update and Upgrade system
+doas apk -U upgrade
+
+# 2. Active community repository, install neovim 
+doas sed -i '/community/s/^#//' /etc/apk/repositories && doas apk update
+doas apk add neovim  neovim-doc
+
+# 3. Install core CLI utilities & build toolchain (for treesitter & Telescope/fzf)
+doas apk add --no-cache \
+  git curl tar ripgrep fd \
+  build-base musl-dev tree-sitter-cli
+
+# 4. If you need ICU with non-English locales and legacy charset support, install
+doas apk add icu-data-full
+
+# 5. Install Python, Perl, Node.js & native linters/formatters
+doas apk add --no-cache \
+  python3 py3-pip py3-pynvim \
+  perl perl-utils perl-dev perl-app-cpanminus \
+  nodejs npm \
+  ruby ruby-dev \
+  shellcheck shfmt ruff
+
+doas cpanm -n Neovim::Ext
+doas gem install neovim
+
+# 6. Install Node-based LSP servers & Neovim provider
+doas npm install -g \
+  neovim \
+  bash-language-server \
+  pyright \
+  perlnavigator-server
+
+# 7. Verify all expected binaries are in PATH
+echo "--- Checking binaries ---"
+for cmd in nvim git rg fd tree-sitter bash-language-server pyright-langserver ruff perlnavigator shellcheck shfmt; do
+  if command -v "$cmd" >/dev/null 2>&1; then
+    printf "OK: %s\n" "$cmd"
+  else
+    printf "MISSING: %s\n" "$cmd"
+  fi
+done
+
+git clone https://github.com/modernshell/dotfiles-nvim.git  "$HOME/.config/nvim"
 ```
 
 Install Neovim 0.12 or later and a compatible Tree-sitter CLI separately if the distribution packages are too old. The Tree-sitter `main` branch currently requires CLI 0.26.1 or later. Install the font on the machine running the terminal, not necessarily on the remote Linux host.
