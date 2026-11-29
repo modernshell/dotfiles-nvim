@@ -1,4 +1,8 @@
--- GitHub Copilot configuration
+-- https://github.com/modernshell/dotfiles/nvim
+-- modern.shell@gmail.com
+-- ~/.config/nvim/lua/plugins/copilot.lua
+
+-- GitHub Copilot configuration for Neovim
 
 vim.g.copilot_no_tab_map = true
 
