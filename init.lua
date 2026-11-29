@@ -1,10 +1,10 @@
-
 -- https://github.com/modernshell/dotfiles/nvim
 -- ~/.config/nvim/init.lua
 -- neovim 0.12
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+vim.opt.undofile = true
 
 require("config.options")
 require("config.keymaps")

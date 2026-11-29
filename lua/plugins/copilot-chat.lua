@@ -7,6 +7,7 @@ vim.pack.add({
 
 -- Configure Copilot Chat
 require("CopilotChat").setup({
+    model = "auto",
     temperature = 0.1,
 
     auto_insert_mode = true,
