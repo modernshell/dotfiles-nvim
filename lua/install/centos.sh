@@ -106,6 +106,24 @@ python3 --version
 node --version
 npm --version
 
+# Installation LuaRocks (optional)
+sudo dnf install -y dnf-plugins-core
+sudo dnf config-manager --set-enabled crb
+sudo dnf install -y epel-release
+sudo dnf makecache
+sudo dnf install -y luarocks
+
+sudo dnf install -y \
+    lua \
+    lua-devel \
+    luajit \
+    luajit-devel \
+    luarocks \
+    gcc \
+    make \
+    unzip
+
+
 echo
 echo "Installation completed."
     
